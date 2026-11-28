@@ -258,6 +258,12 @@ static async Task<List<MeasurementResult>> RunHandshakeAsync(
 {
     var results = new List<MeasurementResult>();
 
+    // Calentamiento independiente, no registrado.
+    await MeasureHandshakeAsync(tlsProtocol);
+
+    Console.WriteLine("Calentamiento completado.");
+    Console.WriteLine("Comenzando mediciones de handshake.");
+
     int successful = 0;
     int maxAttempts = options.Repetitions * 2;
 
@@ -268,34 +274,8 @@ static async Task<List<MeasurementResult>> RunHandshakeAsync(
     {
         try
         {
-            using var tcpClient = new TcpClient();
-
-            // La conexión TCP queda fuera de la medición.
-            await tcpClient.ConnectAsync("localhost", 5001);
-
-            using var ssl = new SslStream(
-                tcpClient.GetStream(),
-                leaveInnerStreamOpen: false);
-
-            var sslOptions = new SslClientAuthenticationOptions
-            {
-                TargetHost = "localhost",
-                EnabledSslProtocols = tlsProtocol,
-                AllowTlsResume = false
-            };
-
-            // Medimos únicamente AuthenticateAsClientAsync.
-            var stopwatch = Stopwatch.StartNew();
-
-            await ssl.AuthenticateAsClientAsync(sslOptions);
-
-            stopwatch.Stop();
-
-            if (ssl.SslProtocol != tlsProtocol)
-            {
-                throw new InvalidOperationException(
-                    $"Protocolo negociado inesperado: {ssl.SslProtocol}");
-            }
+            var measurement =
+                await MeasureHandshakeAsync(tlsProtocol);
 
             successful++;
 
@@ -306,15 +286,15 @@ static async Task<List<MeasurementResult>> RunHandshakeAsync(
                 options.RttMs,
                 attempt,
                 null,
-                stopwatch.Elapsed.TotalMilliseconds,
+                measurement.ElapsedMs,
                 true,
                 string.Empty
             ));
 
             Console.WriteLine(
                 $"[{successful}/{options.Repetitions}] " +
-                $"Handshake {ssl.SslProtocol}: " +
-                $"{stopwatch.Elapsed.TotalMilliseconds:F3} ms");
+                $"Handshake {measurement.Protocol}: " +
+                $"{measurement.ElapsedMs:F3} ms");
         }
         catch (Exception ex)
         {
@@ -336,6 +316,52 @@ static async Task<List<MeasurementResult>> RunHandshakeAsync(
     }
 
     return results;
+}
+
+static async Task<(double ElapsedMs, SslProtocols Protocol)>
+    MeasureHandshakeAsync(SslProtocols tlsProtocol)
+{
+    using var tcpClient = new TcpClient();
+
+    using var cancellation =
+        new CancellationTokenSource(TimeSpan.FromSeconds(30));
+
+    // La conexión TCP queda fuera de la medición.
+    await tcpClient.ConnectAsync(
+        "localhost",
+        5001,
+        cancellation.Token);
+
+    using var ssl = new SslStream(
+        tcpClient.GetStream(),
+        leaveInnerStreamOpen: false);
+
+    var sslOptions = new SslClientAuthenticationOptions
+    {
+        TargetHost = "localhost",
+        EnabledSslProtocols = tlsProtocol,
+        AllowTlsResume = false
+    };
+
+    // Medimos únicamente la negociación TLS.
+    var stopwatch = Stopwatch.StartNew();
+
+    await ssl.AuthenticateAsClientAsync(
+        sslOptions,
+        cancellation.Token);
+
+    stopwatch.Stop();
+
+    if (ssl.SslProtocol != tlsProtocol)
+    {
+        throw new InvalidOperationException(
+            $"Protocolo negociado inesperado: {ssl.SslProtocol}");
+    }
+
+    return (
+        stopwatch.Elapsed.TotalMilliseconds,
+        ssl.SslProtocol
+    );
 }
 
 // ======================================================
