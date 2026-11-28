@@ -27,12 +27,6 @@ try
             "TLS debe ser tls12 o tls13.")
     };
 
-    if (options.Mode != "nueva")
-    {
-        throw new ArgumentException(
-            "En esta primera versión solo está implementado el modo nueva.");
-    }
-
     Console.WriteLine("=== F2Cliente ===");
     Console.WriteLine($"Endpoint: {Endpoint}");
     Console.WriteLine($"TLS: {options.Tls}");
@@ -41,87 +35,21 @@ try
     Console.WriteLine($"RTT registrado: {options.RttMs:F3} ms");
     Console.WriteLine();
 
-    var results = new List<MeasurementResult>();
-
-    // Calentamiento: no se registra como medición.
-    using (var warmHandler = CreateHandler(tlsProtocol))
-    using (var warmClient = new HttpClient(warmHandler))
+    var results = options.Mode switch
     {
-        warmClient.Timeout = TimeSpan.FromSeconds(30);
+        "nueva" => await RunNewConnectionAsync(
+            options, tlsProtocol),
 
-        var warmup = await SendRequestAsync(warmClient);
+        "reutilizada" => await RunReusedConnectionAsync(
+            options, tlsProtocol),
 
-        if (warmup.Body != "OK")
-        {
-            throw new InvalidOperationException(
-                "El calentamiento no devolvió la respuesta esperada.");
-        }
-    }
+        _ => throw new NotSupportedException(
+            $"El modo '{options.Mode}' todavía no está implementado.")
+    };
 
-    Console.WriteLine("Calentamiento completado.");
-    Console.WriteLine();
+    int successful = results.Count(r => r.Success);
 
-    int successful = 0;
-    int maxAttempts = options.Repetitions * 2;
-
-    // Cada observación utiliza un handler y HttpClient nuevos.
-    for (int attempt = 1;
-         attempt <= maxAttempts && successful < options.Repetitions;
-         attempt++)
-    {
-        try
-        {
-            using var handler = CreateHandler(tlsProtocol);
-            using var client = new HttpClient(handler);
-
-            client.Timeout = TimeSpan.FromSeconds(30);
-
-            var measurement = await SendRequestAsync(client);
-
-            if (measurement.Body != "OK")
-            {
-                throw new InvalidOperationException(
-                    $"Respuesta inesperada: {measurement.Body}");
-            }
-
-            successful++;
-
-            results.Add(new MeasurementResult(
-                Guid.NewGuid().ToString("N"),
-                options.Tls,
-                options.Mode,
-                options.RttMs,
-                attempt,
-                measurement.ElapsedMs,
-                null,
-                true,
-                string.Empty
-            ));
-
-            Console.WriteLine(
-                $"[{successful}/{options.Repetitions}] " +
-                $"Repetición {attempt}: {measurement.ElapsedMs:F3} ms");
-        }
-        catch (Exception ex)
-        {
-            results.Add(new MeasurementResult(
-                Guid.NewGuid().ToString("N"),
-                options.Tls,
-                options.Mode,
-                options.RttMs,
-                attempt,
-                null,
-                null,
-                false,
-                $"{ex.GetType().Name}: {ex.Message}"
-            ));
-
-            Console.WriteLine(
-                $"[ERROR] Intento {attempt}: {ex.Message}");
-        }
-    }
-
-    // Escritura posterior a las mediciones.
+    // Escritura posterior a todas las mediciones.
     await WriteCsvAsync(options.CsvPath, results);
 
     Console.WriteLine();
@@ -151,6 +79,7 @@ static SocketsHttpHandler CreateHandler(SslProtocols protocol)
     return new SocketsHttpHandler
     {
         UseProxy = false,
+        MaxConnectionsPerServer = 1,
 
         SslOptions = new SslClientAuthenticationOptions
         {
@@ -160,6 +89,164 @@ static SocketsHttpHandler CreateHandler(SslProtocols protocol)
     };
 }
 
+
+static async Task<List<MeasurementResult>> RunNewConnectionAsync(
+    ClientOptions options,
+    SslProtocols tlsProtocol)
+{
+    var results = new List<MeasurementResult>();
+
+    // Calentamiento independiente, no registrado.
+    using (var warmHandler = CreateHandler(tlsProtocol))
+    using (var warmClient = new HttpClient(warmHandler))
+    {
+        warmClient.Timeout = TimeSpan.FromSeconds(30);
+
+        var warmup = await SendRequestAsync(warmClient);
+
+        if (warmup.Body != "OK")
+            throw new InvalidOperationException(
+                "Calentamiento fallido.");
+    }
+
+    Console.WriteLine("Calentamiento completado.");
+
+    int successful = 0;
+    int maxAttempts = options.Repetitions * 2;
+
+    for (int attempt = 1;
+         attempt <= maxAttempts &&
+         successful < options.Repetitions;
+         attempt++)
+    {
+        try
+        {
+            // Un handler y cliente nuevos por observación.
+            using var handler = CreateHandler(tlsProtocol);
+            using var client = new HttpClient(handler);
+
+            client.Timeout = TimeSpan.FromSeconds(30);
+
+            var measurement = await SendRequestAsync(client);
+
+            if (measurement.Body != "OK")
+                throw new InvalidOperationException(
+                    "Respuesta inesperada.");
+
+            successful++;
+
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                attempt,
+                measurement.ElapsedMs,
+                null,
+                true,
+                string.Empty
+            ));
+
+            Console.WriteLine(
+                $"[{successful}/{options.Repetitions}] " +
+                $"{measurement.ElapsedMs:F3} ms");
+        }
+        catch (Exception ex)
+        {
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                attempt,
+                null,
+                null,
+                false,
+                $"{ex.GetType().Name}: {ex.Message}"
+            ));
+
+            Console.WriteLine($"[ERROR] {ex.Message}");
+        }
+    }
+
+    return results;
+}
+
+static async Task<List<MeasurementResult>> RunReusedConnectionAsync(
+    ClientOptions options,
+    SslProtocols tlsProtocol)
+{
+    var results = new List<MeasurementResult>();
+
+    // Un único handler y HttpClient para toda la serie.
+    using var handler = CreateHandler(tlsProtocol);
+    using var client = new HttpClient(handler);
+
+    client.Timeout = TimeSpan.FromSeconds(30);
+
+    // Calentamiento utilizando la misma conexión.
+    var warmup = await SendRequestAsync(client);
+
+    if (warmup.Body != "OK")
+        throw new InvalidOperationException(
+            "El calentamiento no devolvió OK.");
+
+    Console.WriteLine("Calentamiento completado.");
+    Console.WriteLine("Comenzando mediciones reutilizadas.");
+
+    for (int repetition = 1;
+         repetition <= options.Repetitions;
+         repetition++)
+    {
+        try
+        {
+            var measurement = await SendRequestAsync(client);
+
+            if (measurement.Body != "OK")
+                throw new InvalidOperationException(
+                    "Respuesta inesperada.");
+
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                repetition,
+                measurement.ElapsedMs,
+                null,
+                true,
+                string.Empty
+            ));
+
+            Console.WriteLine(
+                $"[{repetition}/{options.Repetitions}] " +
+                $"{measurement.ElapsedMs:F3} ms");
+        }
+        catch (Exception ex)
+        {
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                repetition,
+                null,
+                null,
+                false,
+                $"{ex.GetType().Name}: {ex.Message}"
+            ));
+
+            Console.WriteLine(
+                $"[ERROR] {ex.Message}");
+
+            // No continuamos la serie: podría establecerse
+            // una conexión nueva y alterar el experimento.
+            break;
+        }
+    }
+
+    return results;
+}
 
 // ======================================================
 // Envío de solicitud y medición
