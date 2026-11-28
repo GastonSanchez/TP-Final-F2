@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Net.Security;
 using System.Security.Authentication;
 using System.Text;
+using System.Net.Sockets;
 
 // Endpoint del laboratorio
 const string Endpoint = "https://localhost:5001/ping";
@@ -41,6 +42,9 @@ try
             options, tlsProtocol),
 
         "reutilizada" => await RunReusedConnectionAsync(
+            options, tlsProtocol),
+
+        "handshake" => await RunHandshakeAsync(
             options, tlsProtocol),
 
         _ => throw new NotSupportedException(
@@ -242,6 +246,92 @@ static async Task<List<MeasurementResult>> RunReusedConnectionAsync(
             // No continuamos la serie: podría establecerse
             // una conexión nueva y alterar el experimento.
             break;
+        }
+    }
+
+    return results;
+}
+
+static async Task<List<MeasurementResult>> RunHandshakeAsync(
+    ClientOptions options,
+    SslProtocols tlsProtocol)
+{
+    var results = new List<MeasurementResult>();
+
+    int successful = 0;
+    int maxAttempts = options.Repetitions * 2;
+
+    for (int attempt = 1;
+         attempt <= maxAttempts &&
+         successful < options.Repetitions;
+         attempt++)
+    {
+        try
+        {
+            using var tcpClient = new TcpClient();
+
+            // La conexión TCP queda fuera de la medición.
+            await tcpClient.ConnectAsync("localhost", 5001);
+
+            using var ssl = new SslStream(
+                tcpClient.GetStream(),
+                leaveInnerStreamOpen: false);
+
+            var sslOptions = new SslClientAuthenticationOptions
+            {
+                TargetHost = "localhost",
+                EnabledSslProtocols = tlsProtocol,
+                AllowTlsResume = false
+            };
+
+            // Medimos únicamente AuthenticateAsClientAsync.
+            var stopwatch = Stopwatch.StartNew();
+
+            await ssl.AuthenticateAsClientAsync(sslOptions);
+
+            stopwatch.Stop();
+
+            if (ssl.SslProtocol != tlsProtocol)
+            {
+                throw new InvalidOperationException(
+                    $"Protocolo negociado inesperado: {ssl.SslProtocol}");
+            }
+
+            successful++;
+
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                attempt,
+                null,
+                stopwatch.Elapsed.TotalMilliseconds,
+                true,
+                string.Empty
+            ));
+
+            Console.WriteLine(
+                $"[{successful}/{options.Repetitions}] " +
+                $"Handshake {ssl.SslProtocol}: " +
+                $"{stopwatch.Elapsed.TotalMilliseconds:F3} ms");
+        }
+        catch (Exception ex)
+        {
+            results.Add(new MeasurementResult(
+                Guid.NewGuid().ToString("N"),
+                options.Tls,
+                options.Mode,
+                options.RttMs,
+                attempt,
+                null,
+                null,
+                false,
+                $"{ex.GetType().Name}: {ex.Message}"
+            ));
+
+            Console.WriteLine(
+                $"[ERROR] Intento {attempt}: {ex.Message}");
         }
     }
 
