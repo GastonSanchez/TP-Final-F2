@@ -1,0 +1,10 @@
+id;tls;modo;rtt_ms_medido;repeticion;latencia_http_ms;handshake_ms;exito;error
+738c33fad2ad45faab791f694d337538;tls12;handshake;0.000;1;;229.897;true;
+e5e577747ac4463c9c0ed9545b111136;tls12;handshake;0.000;2;;28.076;true;
+735b1085e5104f09b09a95268c28b62f;tls12;handshake;0.000;3;;7.647;true;
+9aa44a1752bf49c4939f5a7e2b0863ec;tls12;handshake;0.000;1;;186.270;true;
+3fc7a6255d354fee80bd6aabf853a48b;tls12;handshake;0.000;2;;11.265;true;
+31641bfbbaa54daabdcb2fec72cc5cdf;tls12;handshake;0.000;3;;11.782;true;
+798e1b040003421b8580f16b72706f85;tls12;handshake;0.000;1;;255.977;true;
+4d0a37113a8d4b38baadf353d21b803d;tls12;handshake;0.000;2;;22.675;true;
+a93b0c6927614ba1bd05826f8abce376;tls12;handshake;0.000;3;;9.565;true;

@@ -1,0 +1,13 @@
+id;tls;modo;rtt_ms_medido;repeticion;latencia_http_ms;handshake_ms;exito;error
+442c12d5df5b4b00a2e0f9832e84c771;tls12;nueva;0.000;1;21.789;;true;
+c8df7d0f4d564fdb8ef9894b72d54743;tls12;nueva;0.000;2;11.413;;true;
+621b8a3a76564b8b88a2217e427ef1b4;tls12;nueva;0.000;3;14.147;;true;
+2399db179f89485ebd15773d961b8634;tls12;nueva;0.000;1;51.048;;true;
+2bf732d6a2674b8c8c4e7bedb545cb13;tls12;nueva;0.000;2;14.407;;true;
+a2603e093ce44421be4a5b47ed0ea5cc;tls12;nueva;0.000;3;24.392;;true;
+301f749f57264557a9b894f38d204b56;tls12;nueva;0.000;1;37.110;;true;
+159d08bedb614ce3bdae34aa7444e606;tls12;nueva;0.000;2;19.364;;true;
+5ec2105849854a19adfa8ff31ab52003;tls12;nueva;0.000;3;17.392;;true;
+670dc9d45afd4b1b868d1c61d498865f;tls12;nueva;0.000;1;21.882;;true;
+80cc9dd844a4487fb458aff60291b766;tls12;nueva;0.000;2;16.440;;true;
+5433222e5f064f1d80b7e85a940a02ae;tls12;nueva;0.000;3;16.082;;true;
