@@ -1,0 +1,4 @@
+delay_ms;rtt_objetivo_ms;rtt_medido_ms
+0;0;0.041
+10;20;20.638
+40;80;81.963
