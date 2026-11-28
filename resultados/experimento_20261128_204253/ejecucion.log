@@ -1,0 +1,501 @@
+======================================
+ Experimento F2 - TLS 1.2 vs TLS 1.3
+======================================
+Fecha: Sat Nov 28 20:42:53 UTC 2026
+Repeticiones por serie: 3
+Directorio: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253
+
+Compilando F2Cliente...
+MSBuild version 17.8.64+8859a167a for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  F2Cliente -> /home/gaston/Documents/GitHub/TP-Final-F2/F2Cliente/bin/Release/net8.0/F2Cliente.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.10
+
+======================================
+Escenario NetEm: 0 ms
+======================================
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.033 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.273 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.040 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.039 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=0.039 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=0.039 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=0.041 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=0.042 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=0.038 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=0.046 ms
+
+--- 127.0.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9198ms
+rtt min/avg/max/mdev = 0.033/0.063/0.273/0.070 ms
+RTT objetivo: 0 ms
+RTT medido: 0.063 ms
+
+--------------------------------------
+Serie 1/18
+TLS: tls12
+Modo: nueva
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+[1/3] 27.008 ms
+[2/3] 10.589 ms
+[3/3] 7.591 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 2/18
+TLS: tls13
+Modo: nueva
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+[1/3] 47.312 ms
+[2/3] 21.479 ms
+[3/3] 5.429 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 3/18
+TLS: tls13
+Modo: reutilizada
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 14.734 ms
+[2/3] 2.314 ms
+[3/3] 6.607 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 4/18
+TLS: tls12
+Modo: reutilizada
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 17.886 ms
+[2/3] 1.280 ms
+[3/3] 3.067 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 5/18
+TLS: tls12
+Modo: handshake
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls12: 24.305 ms
+[2/3] Handshake Tls12: 13.407 ms
+[3/3] Handshake Tls12: 4.082 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 6/18
+TLS: tls13
+Modo: handshake
+RTT: 0.063 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 0.063 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls13: 32.617 ms
+[2/3] Handshake Tls13: 38.630 ms
+[3/3] Handshake Tls13: 8.497 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+======================================
+Escenario NetEm: 10 ms
+======================================
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=21.0 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=21.9 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=22.1 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=21.6 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=22.1 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=21.2 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=20.5 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=20.6 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=21.0 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=20.6 ms
+
+--- 127.0.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9021ms
+rtt min/avg/max/mdev = 20.536/21.258/22.101/0.587 ms
+RTT objetivo: 20 ms
+RTT medido: 21.258 ms
+
+--------------------------------------
+Serie 7/18
+TLS: tls13
+Modo: nueva
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+[1/3] 93.021 ms
+[2/3] 87.156 ms
+[3/3] 83.477 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 8/18
+TLS: tls12
+Modo: nueva
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+[1/3] 104.267 ms
+[2/3] 114.282 ms
+[3/3] 112.959 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 9/18
+TLS: tls12
+Modo: reutilizada
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 27.820 ms
+[2/3] 28.931 ms
+[3/3] 23.376 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 10/18
+TLS: tls13
+Modo: reutilizada
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 30.766 ms
+[2/3] 29.166 ms
+[3/3] 23.765 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 11/18
+TLS: tls13
+Modo: handshake
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls13: 32.850 ms
+[2/3] Handshake Tls13: 26.807 ms
+[3/3] Handshake Tls13: 167.349 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 12/18
+TLS: tls12
+Modo: handshake
+RTT: 21.258 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 21.258 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls12: 50.466 ms
+[2/3] Handshake Tls12: 50.345 ms
+[3/3] Handshake Tls12: 110.048 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+======================================
+Escenario NetEm: 40 ms
+======================================
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=81.6 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=82.2 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=82.7 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=80.4 ms
+64 bytes from 127.0.0.1: icmp_seq=5 ttl=64 time=81.2 ms
+64 bytes from 127.0.0.1: icmp_seq=6 ttl=64 time=80.4 ms
+64 bytes from 127.0.0.1: icmp_seq=7 ttl=64 time=80.4 ms
+64 bytes from 127.0.0.1: icmp_seq=8 ttl=64 time=80.5 ms
+64 bytes from 127.0.0.1: icmp_seq=9 ttl=64 time=80.4 ms
+64 bytes from 127.0.0.1: icmp_seq=10 ttl=64 time=80.4 ms
+
+--- 127.0.0.1 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 9018ms
+rtt min/avg/max/mdev = 80.353/81.026/82.656/0.815 ms
+RTT objetivo: 80 ms
+RTT medido: 81.026 ms
+
+--------------------------------------
+Serie 13/18
+TLS: tls12
+Modo: nueva
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+[1/3] 357.459 ms
+[2/3] 339.410 ms
+[3/3] 339.885 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 14/18
+TLS: tls13
+Modo: nueva
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: nueva
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+[1/3] 262.413 ms
+[2/3] 257.923 ms
+[3/3] 256.249 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 15/18
+TLS: tls13
+Modo: reutilizada
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 85.075 ms
+[2/3] 85.062 ms
+[3/3] 85.180 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 16/18
+TLS: tls12
+Modo: reutilizada
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: reutilizada
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+Comenzando mediciones reutilizadas.
+[1/3] 86.523 ms
+[2/3] 82.748 ms
+[3/3] 82.010 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 17/18
+TLS: tls12
+Modo: handshake
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls12
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls12: 173.550 ms
+[2/3] Handshake Tls12: 171.416 ms
+[3/3] Handshake Tls12: 192.218 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+--------------------------------------
+Serie 18/18
+TLS: tls13
+Modo: handshake
+RTT: 81.026 ms
+--------------------------------------
+=== F2Cliente ===
+Endpoint: https://localhost:5001/ping
+TLS: tls13
+Modo: handshake
+Repeticiones válidas: 3
+RTT registrado: 81.026 ms
+
+Calentamiento completado.
+Comenzando mediciones de handshake.
+[1/3] Handshake Tls13: 88.458 ms
+[2/3] Handshake Tls13: 87.290 ms
+[3/3] Handshake Tls13: 87.574 ms
+
+Mediciones válidas: 3
+Errores: 0
+CSV generado: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+
+======================================
+Experimento finalizado correctamente
+======================================
+Series completadas: 18
+Mediciones validas esperadas: 54
+CSV: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/resultados.csv
+RTT: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/rtt.csv
+Log: /home/gaston/Documents/GitHub/TP-Final-F2/resultados/experimento_20261128_204253/ejecucion.log
+
+Restaurando la configuracion de red...
+Configuracion de red restaurada.
