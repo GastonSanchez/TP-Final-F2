@@ -58,3 +58,10 @@ nunit-*.xml
 
 # Private keys - laboratory certificates
 F2Api/certs/*.key
+
+*.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
