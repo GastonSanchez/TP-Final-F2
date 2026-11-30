@@ -1,0 +1,4 @@
+id;tls;modo;rtt_ms_medido;repeticion;latencia_http_ms;handshake_ms;exito;error
+29d33a5a244046619c2084abe7db43ea;tls13;reutilizada;0.000;1;7.083;;true;
+9d4580aa53f540f0aac5d3b7c479f520;tls13;reutilizada;0.000;2;27.814;;true;
+bab7fbc291774c478a5a96ad351f6e7b;tls13;reutilizada;0.000;3;3.033;;true;
